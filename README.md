@@ -115,5 +115,6 @@ El archivo `clinica.dat` almacena el objeto gestor y sus registros relacionados.
 
 ## Autor
 
-**Nombre del estudiante:** completar  
+**Nombre del estudiante:** Daniel Ramos Vergara
+
 **Materia:** Programación Orientada a Objetos
