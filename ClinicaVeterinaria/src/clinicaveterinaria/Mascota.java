@@ -86,4 +86,6 @@ public class Mascota implements IGestionable{
                 + "\nSexo: " + sexo
                 + "\nPeso: " + peso;
     }
+    
+    
 }

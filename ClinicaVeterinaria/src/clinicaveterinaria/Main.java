@@ -13,7 +13,7 @@ public class Main {
         int opcion;
         do {
             System.out.println("\n==================================");
-            System.out.println("     CLINICA VETERINARIA");
+            System.out.println("      CLINICA VETERINARIA");
             System.out.println("==================================");
             System.out.println("1. Registrar cliente");
             System.out.println("2. Registrar veterinario");
@@ -25,9 +25,14 @@ public class Main {
             System.out.println("8. Listar veterinarios");
             System.out.println("9. Listar citas");
             System.out.println("10. Consultar historial medico");
+            System.out.println("11. Eliminar mascota");
+            System.out.println("12. Registrar Proveedor");
+            System.out.println("13. Consultar Proveedor");
             System.out.println("0. Salir");
             System.out.println("==================================");
+            
             opcion = leerEntero(sc, "Seleccione una opcion: ");
+            
             switch (opcion) {
                 case 1:
                     registrarCliente(sc, gestor);
@@ -62,6 +67,11 @@ public class Main {
                 case 11:
                     eliminarMascota(sc, gestor);
                     break;
+                case 12:
+                    registrarProveedor(sc, gestor);
+                    break;
+                case 13:
+                    listarProveedores(gestor);
                 case 0:
                     System.out.println("Gracias por utilizar el sistema.");
                     break;
@@ -102,6 +112,20 @@ public class Main {
         }
     }
 
+    private static void registrarProveedor(Scanner sc, GestorClinicaVeterinaria gestor){
+        System.out.println("\n--- REGISTRAR PROVEEDOR ---");
+        String empresa = leerTexto(sc, "Ingrese nueva una empresa proovedora de medicina: ");
+        String nombreMedicina = leerTexto(sc, "Ingrese nombre de la medicina a solicitar: ");
+        String dosis = leerTexto(sc, "Dosis administrable de la medicina: ");
+        int cantidad = leerEntero(sc, "Cantidad a solicitar mensualmente: ");
+        String identificador = leerTexto(sc, "Identificador de la empresa: ");
+        Medicina medicina = new Medicina(nombreMedicina, dosis);
+        Proveedor proveedor = new Proveedor(empresa, medicina, cantidad, identificador);
+        if(!gestor.registrarProveedor(proveedor)){
+            System.out.println("Operacion fallida.");
+        } else System.out.println("Proveedor registrado correctamente.");
+    }
+    
     private static void registrarMascota(Scanner sc, GestorClinicaVeterinaria gestor) {
         System.out.println("\n--- REGISTRAR MASCOTA ---");
         String cedula = leerTexto(sc, "Cedula del propietario: ");
@@ -209,6 +233,13 @@ public class Main {
             System.out.println("----------------------------");
         }
     }
+    
+    private static void listarProveedores(GestorClinicaVeterinaria gestor){
+        System.out.println("\n--- Proveedores ---");
+        for(Proveedor proveedor : gestor.getProveedores()){
+            System.out.println(proveedor.getEmpresa());
+        }
+    }
 
     private static void listarVeterinarios(GestorClinicaVeterinaria gestor) {
         System.out.println("\n--- VETERINARIOS ---");
@@ -229,6 +260,7 @@ public class Main {
             System.out.println("----------------------------");
         }
     }
+    
 
     private static void consultarHistorial(Scanner sc, GestorClinicaVeterinaria gestor) {
         System.out.println("\n--- HISTORIAL MEDICO ---");
@@ -260,7 +292,8 @@ public class Main {
             System.out.println("Mascota elimianda coorrectamente.");
         }else System.out.println("Macota no encontrada.");
     }
-
+    
+    
     private static void mostrarInformacion(IGestionable objeto) {
         System.out.println(objeto.mostrarInformacion());
     }
@@ -281,7 +314,10 @@ public class Main {
         sc.nextLine();
         return valor;
     }
-
+    
+    
+    
+    
     private static double leerDouble(Scanner sc, String mensaje) {
         System.out.print(mensaje);
         while (!sc.hasNextDouble()) {

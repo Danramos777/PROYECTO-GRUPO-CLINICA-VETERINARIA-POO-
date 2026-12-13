@@ -1,4 +1,3 @@
-
 package clinicaveterinaria;
 
 public class Cita implements IGestionable {
@@ -68,7 +67,7 @@ public class Cita implements IGestionable {
         return true;
     }
 
-    
+
     @Override
     public String mostrarInformacion() {
         return "ID de cita: " + idCita

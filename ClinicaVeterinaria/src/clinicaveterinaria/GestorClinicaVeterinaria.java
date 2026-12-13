@@ -8,12 +8,14 @@ public class GestorClinicaVeterinaria {
     private ArrayList<Cliente> clientes;
     private ArrayList<Veterinario> veterinarios;
     private ArrayList<Cita> citas;
+    private ArrayList<Proveedor> proveedores;
     
     
     public GestorClinicaVeterinaria() {
         this.clientes = new ArrayList<>();
         this.veterinarios = new ArrayList<>();
         this.citas = new ArrayList<>();
+        this.proveedores = new ArrayList<>();
     }
     
     
@@ -25,6 +27,17 @@ public class GestorClinicaVeterinaria {
     }
     public ArrayList<Cita> getCitas() {
         return new ArrayList<>(citas);
+    }
+    public ArrayList<Proveedor> getProveedores() {
+        return proveedores;
+    }
+    
+    public boolean registrarProveedor(Proveedor proveedor){
+        if (proveedor == null){
+            return false;
+        }
+        proveedores.add(proveedor);
+        return true;
     }
     
     
@@ -126,5 +139,15 @@ public class GestorClinicaVeterinaria {
         }
         cita.getMascota().agregarConsulta(consulta);
         return true;
+    }
+    
+    public boolean eliminarCita(int idCita){
+        for(Cita cita : citas){
+            if(cita.getIdCita() == idCita && "Cancelada".equals(cita.getEstado())){
+                citas.remove(cita);
+                return true;
+            }
+        }
+        return false;
     }
 }
